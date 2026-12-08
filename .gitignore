@@ -31,3 +31,6 @@ dist-ssr
 !.vscode/launch.json
 !.vscode/extensions.json
 
+
+# Runkeeper activity JSON, kept local
+/samples/

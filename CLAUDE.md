@@ -32,7 +32,7 @@ This is a React 19 + TypeScript + Vite app for analysing a Runkeeper run. The us
 
 ### Input data format
 
-The data comes from Runkeeper's `https://runkeeper.com/ajax/pointData?tripUuid=<uuid>` endpoint (noted in `rdme.txt`). The real samples `example.json` (about 180 points, a 16-minute run) and `example-big.json` (about 2,300 points, a 2.5-hour run) are not in the repository. Ask the user for them if needed, and use `makeRun` in tests. The top-level object contains:
+The data comes from Runkeeper's `https://runkeeper.com/ajax/pointData?tripUuid=<uuid>` endpoint (noted in `rdme.txt`). The real samples `example.json` (about 180 points, a 16-minute run) and `example-big.json` (about 2,300 points, a 2.5-hour run) are kept locally in `samples/`, which is git-ignored. Ask the user for them if the folder is missing, and use `makeRun` in tests, never the samples. The top-level object contains:
 
 - `points[]`: the GPS track. Each point has `latitude`, `longitude`, `altitude`, `accuracy`, `timestamp` (ms since start), `deltaTime`, `deltaDistance` (meters), `deltaPause` and `type` (`StartPoint`, `TripPoint`, `PausePoint`, `ResumePoint` or `EndPoint`).
 - Summary stats stored as **strings**: `statsDistance` (km), `statsSpeed`, `statsPace`, `statsElevation`, `statsCalories`, `statsDuration` (e.g. `"16:12"`). `unAdulteratedStatsDuration` is the duration in seconds as a number.
