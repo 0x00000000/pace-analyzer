@@ -1,75 +1,54 @@
-# React + TypeScript + Vite
+# Running Assistant
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+A small web app for analysing a Runkeeper run. Paste the raw JSON of an activity, press **Process**, and see your pace along the distance of the run, with a map of the track.
 
-Currently, two official plugins are available:
+![Pace chart and track map](docs/screenshots/chart.png)
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+## Features
 
-## React Compiler
+- **Pace by distance chart**: pace (min/km) along the run, computed over a sliding time window and smoothed.
+- **Zoom and pan**: zoom with the mouse wheel, drag to move along the run.
+- **Stats**: pace, distance and time at the hovered point, and the average pace, distance and time of the visible section.
+- **Track map**: the route, with the visible section and the hovered point highlighted.
+- **Adjustable settings**: pace window, smoothing and the pace limit of the chart.
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+## Getting the data
 
-## Expanding the ESLint configuration
-
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
-
-```js
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-
-      // Remove tseslint.configs.recommended and replace with this
-      tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      tseslint.configs.stylisticTypeChecked,
-
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+The app reads the JSON from Runkeeper's point data endpoint:
 
 ```
-
-You can also install [eslint-plugin-react-x](https://npmx.dev/package/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://npmx.dev/package/eslint-plugin-react-dom) for React-specific lint rules:
-
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
-
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
-
+https://runkeeper.com/ajax/pointData?tripUuid=<uuid>
 ```
+
+While logged in to Runkeeper, open the link above with the trip UUID of your activity, and copy the whole response into the app.
+
+## Settings
+
+| Setting | What it does |
+|---|---|
+| **Pace window (sec)** | The pace at each point is calculated over this period of time. |
+| **Neighbours count** | Averages the pace with this many points before and after each point. `0` turns smoothing off. |
+| **Max deviation (%)** | If the neighbours before and after a point differ by more than this, the average isn't used. |
+| **Pace upper limit (min)** | The chart doesn't show pace values above this limit (e.g. walking or standing). |
+
+Press **Help** in the app for the same explanation:
+
+![Help dialog](docs/screenshots/help.png)
+
+## Development
+
+Requires Node.js and npm.
+
+```bash
+npm install
+npm run dev        # dev server at http://localhost:5173/
+npm test           # run the tests once
+npm run test:watch # run the tests in watch mode
+npm run lint       # ESLint
+npm run build      # type-check and build into dist/
+npm run preview    # serve the built dist/
+```
+
+The build uses relative asset paths, so `dist/` can be served from any folder.
+
+Built with React 19, TypeScript and Vite. Tests use Vitest and React Testing Library.
